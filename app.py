@@ -7,9 +7,6 @@ from sklearn.cluster import KMeans
 # Title
 st.title("🎨 AI-Powered Color Analysis")
 
-# Upload image
-uploaded_file = st.file_uploader("📸 Upload a selfie", type=["jpg", "png"])
-
 # Function to extract dominant colors
 def extract_colors(image, k=5):
     img = np.array(image)  # Convert image to numpy array
