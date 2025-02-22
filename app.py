@@ -1,7 +1,7 @@
 import streamlit as st
 import numpy as np
 from PIL import Image
-from sklearn.clustermport KMeans
+from sklearn.cluster import KMeans
 
 # Title
 st.title("🎨 AI-Powered Color Analysis")
