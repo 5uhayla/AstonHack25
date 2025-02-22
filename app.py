@@ -7,45 +7,37 @@ from sklearn.cluster import KMeans
 # Title
 st.title("🎨 AI-Powered Color Analysis")
 
-# Function to extract dominant colors
-def extract_colors(image, k=5):
-    img = np.array(image)  # Convert image to numpy array
-    img = img.reshape(-1, 3)  # Flatten to 2D array
-    kmeans = KMeans(n_clusters=k, random_state=42).fit(img)  # KMeans clustering
-    return kmeans.cluster_centers_.astype(int)  # Get cluster centers (dominant colors)
 
-# Display Webcam Feed
-camera = st.camera_input("📸 Use your webcam to capture a selfie")
+# Sidebar with buttons 
+st.sidebar.title("Navigation")
 
-if camera:
-    # Read the image from webcam input
-    img = Image.open(camera)
-    st.image(img, caption="Captured Image", use_container_width=True)
+# Buttons for selecting the page
+home_button = st.sidebar.button('Home')
+colour_button = st.sidebar.button('Colour Analysis')
+wardrobe_button = st.sidebar.button('Wardrobe Collection')
 
-    # Analyze the dominant colors
-    with st.spinner("Analyzing Colors..."):
-        colors = extract_colors(img)
+page = 'Home'
+currentButton = home_button
 
-    st.subheader("Your Dominant Colors:")
-    for color in colors:
-        st.markdown(
-            f'<div style="width: 100px; height: 50px; background-color: rgb({color[0]}, {color[1]}, {color[2]}); border-radius: 10px; margin: 5px;"></div>',
-            unsafe_allow_html=True
-        )
+# Determine which button was pressed
+while home_button and not :
+    page = 'Home'
 
-# Allow for file upload as fallback
-uploaded_file = st.file_uploader("Or upload a selfie", type=["jpg", "png"])
+while colour_button:
+    page = 'Colour Analysis'
+while wardrobe_button:
+    page = 'Wardrobe Collection'
 
-if uploaded_file:
-    image = Image.open(uploaded_file)
-    st.image(image, caption="Uploaded Image", use_container_width=True)
+# Run different Python files based on the selected page
+if page == 'Home':
+    # Import colouranalysis.py content
+    import home
 
-    with st.spinner("Analyzing Colors..."):
-        colors = extract_colors(image)
+elif page == 'Colour Analysis':
+    # Import colouranalysis.py content
+    import colouranalysis
 
-    st.subheader("Your Dominant Colors:")
-    for color in colors:
-        st.markdown(
-            f'<div style="width: 100px; height: 50px; background-color: rgb({color[0]}, {color[1]}, {color[2]}); border-radius: 10px; margin: 5px;"></div>',
-            unsafe_allow_html=True
-        )
+elif page == 'Wardrobe Collection':
+    # Import wardrobe.py content
+    import wardrobe
+
