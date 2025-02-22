@@ -3,41 +3,28 @@ import numpy as np
 import cv2
 from PIL import Image
 from sklearn.cluster import KMeans
+import importlib
 
-# Title
-st.title("🎨 AI-Powered Color Analysis")
+# Initialize session state for page selection
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
 
-
-# Sidebar with buttons 
+# Sidebar navigation
 st.sidebar.title("Navigation")
+if st.sidebar.button("Home"):
+    st.session_state.page = "Home"
+if st.sidebar.button("Colour Analysis"):
+    st.session_state.page = "Colour Analysis"
+if st.sidebar.button("Wardrobe Collection"):
+    st.session_state.page = "Wardrobe Collection"
 
-# Buttons for selecting the page
-home_button = st.sidebar.button('Home')
-colour_button = st.sidebar.button('Colour Analysis')
-wardrobe_button = st.sidebar.button('Wardrobe Collection')
-
-page = 'Home'
-currentButton = home_button
-
-# Determine which button was pressed
-while home_button and not :
-    page = 'Home'
-
-while colour_button:
-    page = 'Colour Analysis'
-while wardrobe_button:
-    page = 'Wardrobe Collection'
-
-# Run different Python files based on the selected page
-if page == 'Home':
-    # Import colouranalysis.py content
+# Page routing with imports for external pages
+if st.session_state.page == "Home":
     import home
-
-elif page == 'Colour Analysis':
-    # Import colouranalysis.py content
+    importlib.reload(home)  # Reload the module to refresh content
+elif st.session_state.page == "Colour Analysis":
     import colouranalysis
-
-elif page == 'Wardrobe Collection':
-    # Import wardrobe.py content
+    importlib.reload(colouranalysis)  # Reload the module to refresh content
+elif st.session_state.page == "Wardrobe Collection":
     import wardrobe
-
+    importlib.reload(wardrobe)  # Reload the module to refresh content

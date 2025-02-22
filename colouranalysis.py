@@ -4,12 +4,9 @@ import cv2
 from PIL import Image
 from sklearn.cluster import KMeans
 
-def run_page1():
-    
-	
-    st.title("Page 1")
-    st.write("RAAAThis is colour analysis content!")
-	# Function to extract dominant colors
+st.title("Colour Analysis")
+
+# Function to extract dominant colors
 def extract_colors(image, k=5):
     img = np.array(image)  # Convert image to numpy array
     img = img.reshape(-1, 3)  # Flatten to 2D array
@@ -51,8 +48,3 @@ if uploaded_file:
             f'<div style="width: 100px; height: 50px; background-color: rgb({color[0]}, {color[1]}, {color[2]}); border-radius: 10px; margin: 5px;"></div>',
             unsafe_allow_html=True
         )
-
-    
-
-# Run the page when imported
-run_page1()
