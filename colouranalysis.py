@@ -4,7 +4,15 @@ import cv2
 from PIL import Image
 from sklearn.cluster import KMeans
 
-st.title("Colour Analysis & Seasonal Palette")
+st.title("Colour Analysis")
+
+# Predefined color palettes for each season
+SEASON_PALETTES = {
+    "Winter": ["#1C1C3B", "#4B0082", "#5F9EA0", "#87CEFA", "#FFFFFF"],
+    "Summer": ["#FFC0CB", "#FFDAB9", "#B0E0E6", "#E6E6FA", "#FFFACD"],
+    "Autumn": ["#8B4513", "#D2691E", "#CD853F", "#FFA500", "#8B0000"],
+    "Spring": ["#FFD700", "#FF69B4", "#FF4500", "#98FB98", "#00FA9A"]
+}
 
 # Function to extract dominant colors
 def extract_colors(image, k=5):
@@ -34,6 +42,16 @@ def classify_season(dominant_colors, vein_color, hair_color):
         if vein_color == "Blue" or hair_color in ["Black", "Blonde"]:
             return "Winter"
         return "Summer"
+
+# Function to display a color palette
+def display_palette(season):
+    st.subheader(f"{season} Color Palette:")
+    color_palette = SEASON_PALETTES.get(season, [])
+    palette_html = "".join([
+        f'<div style="width: 50px; height: 50px; background-color: {color}; display: inline-block; margin-right: 5px; border-radius: 5px;"></div>'
+        for color in color_palette
+    ])
+    st.markdown(f'<div style="display: flex;">{palette_html}</div>', unsafe_allow_html=True)
 
 # Display Webcam Feed
 camera = st.camera_input("📸 Use your webcam to capture a selfie")
@@ -86,3 +104,8 @@ if st.button("Get Your Seasonal Color Palette"):
 
     st.subheader("Your Season:")
     st.write(f"🌸 **{season_result}**")
+
+    # Display color palette for the detected season
+    display_palette(season_result)
+
+    st.title("Sustainable Clothing Picks for You:")
