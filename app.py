@@ -14,6 +14,15 @@ st.set_page_config(
     page_icon="palette.png"
 )
 
+# Changing page details
+st.set_page_config(
+    # Changing Title of page
+    page_title="Palettable",
+    # Changing favicon
+    page_icon="palette.png"
+)
+
+
 
 # Nav bar
 # Initialize session state for page selection
