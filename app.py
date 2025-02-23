@@ -10,7 +10,7 @@ if "page" not in st.session_state:
     st.session_state.page = "Home"
 
 # Sidebar navigation
-st.sidebar.title("Navigation")
+st.sidebar.title("Palletable")
 if st.sidebar.button("Home"):
     st.session_state.page = "Home"
 if st.sidebar.button("Colour Analysis"):
