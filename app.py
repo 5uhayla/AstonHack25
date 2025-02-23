@@ -6,6 +6,15 @@ from PIL import Image
 from sklearn.cluster import KMeans
 import importlib
 
+# Changing page details
+st.set_page_config(
+    # Changing Title of page
+    page_title="My Streamlit App",
+    # Changing favicon
+    page_icon="palette.png"
+)
+
+
 # Nav bar
 # Initialize session state for page selection
 # If page hasn't been selected, default to home page
