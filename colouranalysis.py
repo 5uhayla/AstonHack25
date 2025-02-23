@@ -114,41 +114,40 @@ if st.button("Get Your Seasonal Color Palette"):
 
     CLOTHING_RECOMMENDATIONS = {
     "Winter": [
-        {"image": "https://example.com/winter-coat.jpg", "link": "https://example.com/winter-coat"},
-        {"image": "https://example.com/winter-sweater.jpg", "link": "https://example.com/winter-sweater"},
-        {"image": "https://example.com/winter-boots.jpg", "link": "https://example.com/winter-boots"},
-        {"image": "https://example.com/winter-scarf.jpg", "link": "https://example.com/winter-scarf"},
-        {"image": "https://example.com/winter-gloves.jpg", "link": "https://example.com/winter-gloves"},
-        {"image": "https://example.com/winter-pants.jpg", "link": "https://example.com/winter-pants"},
+        {"image": "https://example.com/winter-coat.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-sweater.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-boots.jpg", "link": "https://www.depop.com/"},
+        {"image": "https://example.com/winter-scarf.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-gloves.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-pants.jpg", "link": "https://www.depop.com/"},
     ],
     "Summer": [
-        {"image": "https://example.com/summer-dress.jpg", "link": "https://example.com/summer-dress"},
-        {"image": "https://example.com/summer-shorts.jpg", "link": "https://example.com/summer-shorts"},
-        {"image": "https://example.com/summer-tshirt.jpg", "link": "https://example.com/summer-tshirt"},
-        {"image": "https://example.com/summer-sandals.jpg", "link": "https://example.com/summer-sandals"},
-        {"image": "https://example.com/summer-hat.jpg", "link": "https://example.com/summer-hat"},
-        {"image": "https://example.com/summer-sunglasses.jpg", "link": "https://example.com/summer-sunglasses"},
+        {"image": "https://example.com/winter-coat.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-sweater.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-boots.jpg", "link": "https://www.depop.com/"},
+        {"image": "https://example.com/winter-scarf.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-gloves.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-pants.jpg", "link": "https://www.depop.com/"},
     ],
     "Autumn": [
-        {"image": "menAutumnOne.png", "link": "https://example.com/autumn-sweater"},
-        {"image": "womenAutOne.png", "link": "https://example.com/autumn-boots"},
-        {"image": "menAutumnThree.png", "link": "https://example.com/autumn-scarf"},
-        {"image": "womenAutTwo.png", "link": "https://example.com/autumn-jacket"},
-        {"image": "menAutumnTwo.png", "link": "https://example.com/autumn-jeans"},
-        {"image": "womenAutThree.png", "link": "https://example.com/autumn-gloves"},
+        {"image": "https://example.com/winter-coat.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-sweater.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-boots.jpg", "link": "https://www.depop.com/"},
+        {"image": "https://example.com/winter-scarf.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-gloves.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-pants.jpg", "link": "https://www.depop.com/"},
     ],
     "Spring": [
-        {"image": "https://example.com/spring-cardigan.jpg", "link": "https://example.com/spring-cardigan"},
-        {"image": "https://example.com/spring-dress.jpg", "link": "https://example.com/spring-dress"},
-        {"image": "https://example.com/spring-sneakers.jpg", "link": "https://example.com/spring-sneakers"},
-        {"image": "https://example.com/spring-hat.jpg", "link": "https://example.com/spring-hat"},
-        {"image": "https://example.com/spring-pants.jpg", "link": "https://example.com/spring-pants"},
-        {"image": "https://example.com/spring-blouse.jpg", "link": "https://example.com/spring-blouse"},
+        {"image": "https://example.com/winter-coat.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-sweater.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-boots.jpg", "link": "https://www.depop.com/"},
+        {"image": "https://example.com/winter-scarf.jpg", "link": "https://www.vinted.co.uk/"},
+        {"image": "https://example.com/winter-gloves.jpg", "link": "https://www.ebay.co.uk/"},
+        {"image": "https://example.com/winter-pants.jpg", "link": "https://www.depop.com/"},
     ],
-}
+    }
 
-# Display clothing recommendations based on detected season
-if season_result:
+    # Display clothing recommendations based on detected season
     st.subheader("🛍️ Recommended Clothing for Your Season:")
     clothing_items = CLOTHING_RECOMMENDATIONS.get(season_result, [])
 
