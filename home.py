@@ -9,16 +9,52 @@ from sklearn.cluster import KMeans
 st.title("Palettable")
 
 
+# Create three equal-width columns to make image in the middle
+col1, col2, col3 = st.columns(3)
+
+# Display the image in the center column
+with col2:
+    st.image("paint.png", caption="Image of paint", width=300)
+
+
+
+
 with st.container():
     # Text
-    st.write("The aim of Palettable is to help you discover your personal colour and make styling simple. We want our users to have a more accessible way to dress well. By knowing which colours compliment your natural features you can effortlessly look better.")
-    text = """Palettable aims to help you: 
-- Understand colour theory
-- Learn which colours suit you and why so you can dress accordingly
-- Save money by promoting sustainable and cheap alternatives to fast fashion brands according to your personalised style."""
+    text1 = """We are Palettable, a toolkit designed to help make dressing well more accessible, motivational and inspirational to people of all fashion interests: from absolute novices to industry professionals."""
+    text2 = """We want to help you discover your personal colour and make styling simple. By knowing which colours compliment your natural features you can effortlessly look better."""
+    text3 = """Palettable aims to help you: """
 
-st.write(text)
-st.image("colourWheel.png", caption="This is a sample image", use_container_width=True)
+st.write(text1)
+st.write(text2)
+st.write(text3)
+
+# Column and emoji for pizazz
+# Create three columns
+col1, col2, col3 = st.columns(3)
+
+# First column
+with col1:
+    
+    # st.image("https://cdn.jsdelivr.net/npm/bootstrap-icons/font/icons/palette.svg", width=50)
+    st.subheader("Understand colour theory")
+    st.write("Learn which colours suit you and why so you can dress accordingly.")
+
+# Second column
+with col2:
+    # st.image("https://cdn.jsdelivr.net/npm/bootstrap-icons/font/icons/person-check.svg", width=50)
+    st.subheader("Be more sustainable")
+    st.write("Promotes sustainable and cheap alternatives to fast fashion brands according to your personalised style.")
+
+# Third column
+with col3:
+    # st.image("https://cdn.jsdelivr.net/npm/bootstrap-icons/font/icons/currency-dollar.svg", width=50)
+    st.subheader("Save Money")
+    st.write("Learn how to save money by making more conscious and sustainable fashion choices.")
+
+
+
+st.image("colourWheel.png", caption="Colour wheel", use_container_width=True)
 
 with st.container():
     st.title("Understanding colour theory and your personal colour")
