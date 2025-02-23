@@ -39,6 +39,10 @@ winter_colors = ["#1C1C3B", "#4B0082", "#5F9EA0", "#87CEFA", "#FFFFFF"]
 
 # Display colors for each season
 show_colors("🌿 Spring", spring_colors)
+st.write("Spring is all about warmth and vibrancy. This season's color palette includes hues like coral, peach, golden yellow, and light blues. These shades harmonize perfectly with the natural coloring of individuals who fall into this category, with warm undertones and bright features. Hair colors range from golden blonde to light brown, eyes are typically blue, green, or light brown, and skin tones are pale with peach or pink undertones. ")
 show_colors("🌸 Summer", summer_colors)
+st.write("Summer palettes are all about softness and coolness. Colors like soft pastels, muted blues, and lavender complement the undertones and muted features that define this season. Hair colors in this category vary from light to medium ash blonde or strawberry blonde, eyes are typically blue or green, and skin ranges from pale beige to darker beige tones. ")
 show_colors("🍁 Autumn", autumn_colors)
+st.write("Autumn shades include warm, rich colors like mustard, olive green, rust, and warm browns. These hues complement individuals with warm undertones and features with a pop of vibrancy. Hair colors range from golden blonde to medium brown, eyes are typically green, blue-green, hazel, or light brown, and skin can vary from ivory to olive or brown tones. ")
 show_colors("❄️ Winter", winter_colors)
+st.write("Winter color palettes are all about boldness and contrast. Colors like navy, emerald green, and jewel tones complement the cool undertones and deep features of individuals in this season. Hair colors range from ashy white blonde to black with no red tones, eyes are typically bright blue, grey, light brown, and skin tones vary from neutral beige to soft olive or black. ")
