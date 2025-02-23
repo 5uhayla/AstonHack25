@@ -1,9 +1,11 @@
+# Imports
 import streamlit as st
 import numpy as np
 import cv2
 from PIL import Image
 from sklearn.cluster import KMeans
 
+# Set title
 st.title("Colour Analysis")
 
 # Predefined color palettes for each season

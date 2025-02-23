@@ -1,12 +1,16 @@
+# Imports
 import streamlit as st
 import numpy as np
 import cv2
 from PIL import Image
 from sklearn.cluster import KMeans
 
+# Title
 st.title("Palettable")
 
+
 with st.container():
+    # Text
     st.write("The aim of Palettable is to help you discover your personal colour and make styling simple. We want our users to have a more accessible way to dress well. By knowing which colours compliment your natural features you can effortlessly look better.")
     text = """Palettable aims to help you: 
 - Understand colour theory
