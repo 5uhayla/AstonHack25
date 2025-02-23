@@ -130,12 +130,12 @@ if st.button("Get Your Seasonal Color Palette"):
         {"image": "https://example.com/summer-sunglasses.jpg", "link": "https://example.com/summer-sunglasses"},
     ],
     "Autumn": [
-        {"image": "https://example.com/autumn-sweater.jpg", "link": "https://example.com/autumn-sweater"},
-        {"image": "https://example.com/autumn-boots.jpg", "link": "https://example.com/autumn-boots"},
-        {"image": "https://example.com/autumn-scarf.jpg", "link": "https://example.com/autumn-scarf"},
-        {"image": "https://example.com/autumn-jacket.jpg", "link": "https://example.com/autumn-jacket"},
-        {"image": "https://example.com/autumn-jeans.jpg", "link": "https://example.com/autumn-jeans"},
-        {"image": "https://example.com/autumn-gloves.jpg", "link": "https://example.com/autumn-gloves"},
+        {"image": "menAutumnOne.png", "link": "https://example.com/autumn-sweater"},
+        {"image": "womenAutOne.png", "link": "https://example.com/autumn-boots"},
+        {"image": "menAutumnThree.png", "link": "https://example.com/autumn-scarf"},
+        {"image": "womenAutTwo.png", "link": "https://example.com/autumn-jacket"},
+        {"image": "menAutumnTwo.png", "link": "https://example.com/autumn-jeans"},
+        {"image": "womenAutThree.png", "link": "https://example.com/autumn-gloves"},
     ],
     "Spring": [
         {"image": "https://example.com/spring-cardigan.jpg", "link": "https://example.com/spring-cardigan"},
