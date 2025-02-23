@@ -1,6 +1,3 @@
-# TO RUN: 
-# streamlit run app.py IN TERMINAL
-
 # Imports
 import streamlit as st
 import numpy as np
@@ -12,7 +9,7 @@ import importlib
 # Changing page details
 st.set_page_config(
     # Changing Title of page
-    page_title="Palettable",
+    page_title="My Streamlit App",
     # Changing favicon
     page_icon="palette.png"
 )
