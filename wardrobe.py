@@ -45,8 +45,6 @@ if uploaded_file and category:
 
         st.success(f"{uploaded_file.name} added to {category}")
 
-# Fixed image size
-IMG_WIDTH, IMG_HEIGHT = 300, 300
 
 # Define callback functions for scrolling
 def prev_item(category):
@@ -58,6 +56,7 @@ def next_item(category):
     """Move to the next item if possible"""
     if st.session_state.indices[category] < len(st.session_state.wardrobe_data[category]) - 1:
         st.session_state.indices[category] += 1
+
 
 st.subheader("Outfit Carousel")
 
@@ -73,7 +72,18 @@ for category in ["Top", "Bottom", "Shoes"]:
             st.session_state.indices[category] = max(0, len(items) - 1)
             index = st.session_state.indices[category]
 
-        img = Image.open(items[index]).resize((IMG_WIDTH, IMG_HEIGHT))
+        img = Image.open(items[index])
+        width, height = img.size
+
+        # Adjust image sizes while maintaining aspect ratio
+        #new_width = int(width * 0.5)  # Reduce width for all images
+        #new_height = int(height * 0.4)
+
+        if category == "Bottom":
+            new_height = int(height * 2)  # Reduce height more for bottoms
+        if category == "Shoes":
+            new_width = int(width * 0.5)
+        img = img.resize((200, 300))
 
         # Layout: Left Button | Image | Right Button
         col1, col2, col3 = st.columns([1, 3, 1])
@@ -82,7 +92,7 @@ for category in ["Top", "Bottom", "Shoes"]:
             st.button("⬅️", key=f"prev_{category}", on_click=prev_item, args=(category,))
 
         with col2:
-            st.image(img, use_container_width=True)
+            st.image(img, use_container_width=False)  # Prevent stretching
 
         with col3:
             st.button("➡️", key=f"next_{category}", on_click=next_item, args=(category,))
