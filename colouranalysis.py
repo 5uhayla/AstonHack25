@@ -54,7 +54,7 @@ def display_palette(season):
     st.markdown(f'<div style="display: flex;">{palette_html}</div>', unsafe_allow_html=True)
 
 # Display Webcam Feed
-camera = st.camera_input("📸 Use your webcam to capture a selfie")
+camera = st.camera_input("📸 Use your webcam to capture a selfie", key = "cam_one")
 
 color_data = []
 if camera:
@@ -109,3 +109,49 @@ if st.button("Get Your Seasonal Color Palette"):
     display_palette(season_result)
 
     st.title("Sustainable Clothing Picks for You:")
+
+    CLOTHING_RECOMMENDATIONS = {
+    "Winter": [
+        {"image": "https://example.com/winter-coat.jpg", "link": "https://example.com/winter-coat"},
+        {"image": "https://example.com/winter-sweater.jpg", "link": "https://example.com/winter-sweater"},
+        {"image": "https://example.com/winter-boots.jpg", "link": "https://example.com/winter-boots"},
+        {"image": "https://example.com/winter-scarf.jpg", "link": "https://example.com/winter-scarf"},
+        {"image": "https://example.com/winter-gloves.jpg", "link": "https://example.com/winter-gloves"},
+        {"image": "https://example.com/winter-pants.jpg", "link": "https://example.com/winter-pants"},
+    ],
+    "Summer": [
+        {"image": "https://example.com/summer-dress.jpg", "link": "https://example.com/summer-dress"},
+        {"image": "https://example.com/summer-shorts.jpg", "link": "https://example.com/summer-shorts"},
+        {"image": "https://example.com/summer-tshirt.jpg", "link": "https://example.com/summer-tshirt"},
+        {"image": "https://example.com/summer-sandals.jpg", "link": "https://example.com/summer-sandals"},
+        {"image": "https://example.com/summer-hat.jpg", "link": "https://example.com/summer-hat"},
+        {"image": "https://example.com/summer-sunglasses.jpg", "link": "https://example.com/summer-sunglasses"},
+    ],
+    "Autumn": [
+        {"image": "https://example.com/autumn-sweater.jpg", "link": "https://example.com/autumn-sweater"},
+        {"image": "https://example.com/autumn-boots.jpg", "link": "https://example.com/autumn-boots"},
+        {"image": "https://example.com/autumn-scarf.jpg", "link": "https://example.com/autumn-scarf"},
+        {"image": "https://example.com/autumn-jacket.jpg", "link": "https://example.com/autumn-jacket"},
+        {"image": "https://example.com/autumn-jeans.jpg", "link": "https://example.com/autumn-jeans"},
+        {"image": "https://example.com/autumn-gloves.jpg", "link": "https://example.com/autumn-gloves"},
+    ],
+    "Spring": [
+        {"image": "https://example.com/spring-cardigan.jpg", "link": "https://example.com/spring-cardigan"},
+        {"image": "https://example.com/spring-dress.jpg", "link": "https://example.com/spring-dress"},
+        {"image": "https://example.com/spring-sneakers.jpg", "link": "https://example.com/spring-sneakers"},
+        {"image": "https://example.com/spring-hat.jpg", "link": "https://example.com/spring-hat"},
+        {"image": "https://example.com/spring-pants.jpg", "link": "https://example.com/spring-pants"},
+        {"image": "https://example.com/spring-blouse.jpg", "link": "https://example.com/spring-blouse"},
+    ],
+}
+
+# Display clothing recommendations based on detected season
+if season_result:
+    st.subheader("🛍️ Recommended Clothing for Your Season:")
+    clothing_items = CLOTHING_RECOMMENDATIONS.get(season_result, [])
+
+    cols = st.columns(3)  # Arrange images in 2 rows of 3
+    for index, item in enumerate(clothing_items):
+        with cols[index % 3]:  # Place images in columns
+            st.image(item["image"], use_container_width=True)
+            st.markdown(f"[View Item]({item['link']})", unsafe_allow_html=True)
